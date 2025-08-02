@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>鍛造成功率計算器</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #f4f4f9; }
+    input { margin: 5px; padding: 5px; width: 80px; }
+    label { display: inline-block; width: 150px; }
+    .result { margin-top: 20px; font-size: 1.2em; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>鍛造成功率計算器</h1>
+
+  <label>DEX:</label><input type="number" id="dex" value="0"><br>
+  <label>LUK:</label><input type="number" id="luk" value="0"><br>
+  <label>Job 等級 (1-70):</label><input type="number" id="job" value="1"><br>
+  <label>武器研究等級 (0-10):</label><input type="number" id="research" value="0"><br>
+  <label>武器製作等級 (0-3):</label><input type="number" id="craft" value="0"><br>
+  <label>鐵砧加成 (0/3/5/10):</label><input type="number" id="anvil" value="0"><br>
+  <label>強悍等級 (0-3):</label><input type="number" id="fierce" value="0"><br>
+  <label>是否附屬性 (0/1):</label><input type="number" id="element" value="0"><br>
+  <label>武器等級 (1-3):</label><input type="number" id="grade" value="1"><br>
+
+  <button onclick="calculate()">計算成功率</button>
+  <div class="result" id="result"></div>
+
+  <script>
+    function calculate() {
+      const dex = parseFloat(document.getElementById('dex').value);
+      const luk = parseFloat(document.getElementById('luk').value);
+      const job = parseFloat(document.getElementById('job').value);
+      const research = parseFloat(document.getElementById('research').value);
+      const craft = parseFloat(document.getElementById('craft').value);
+      const anvil = parseFloat(document.getElementById('anvil').value);
+      const fierce = parseFloat(document.getElementById('fierce').value);
+      const element = parseFloat(document.getElementById('element').value);
+      const grade = parseFloat(document.getElementById('grade').value);
+
+      const base = 55;
+      let success = base
+        + (craft * 5)
+        + (research * 1)
+        + ((job - 1) * 0.2)
+        + ((dex + luk) * 0.1)
+        + anvil
+        - (fierce * 15)
+        - (element === 1 ? 20 : 0)
+        - (grade * 10);
+
+      success = Math.round(success * 100) / 100;
+      document.getElementById('result').textContent = `成功率：${success}%`;
+    }
+  </script>
+</body>
+</html>
